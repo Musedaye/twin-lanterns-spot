@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Night Market Twins</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="favicon.svg">
+</head>
+<body>
+<div id="fitWrap">
+  <div id="app">
+    <header id="hudTop">
+      <div class="brandBlock">
+        <svg class="brandLantern" viewBox="0 0 24 32" aria-hidden="true"><rect x="8" y="1" width="8" height="3" rx="1" fill="#f2c14e"/><path d="M12 4 C5 8 4 20 12 26 C20 20 19 8 12 4 Z" fill="#e8442e" stroke="#ffb347" stroke-width="1.4"/><path d="M12 5 V25 M7 9 C9 15 9 19 7.5 23 M17 9 C15 15 15 19 16.5 23" stroke="#ffb347" stroke-width="1.1" fill="none"/><line x1="12" y1="26" x2="12" y2="30" stroke="#f2c14e" stroke-width="2"/></svg>
+        <div>
+          <div class="brandTitle">Twin Lanterns</div>
+          <div class="brandSub">Night Market Twins</div>
+        </div>
+      </div>
+      <div class="levelBlock">
+        <div id="levelName">Night Market</div>
+        <div id="levelSub">Level 1 of 6</div>
+      </div>
+      <div id="leftCounter" aria-live="polite"><span id="leftCount">10</span><span class="leftWord">LEFT</span></div>
+      <div class="scoreBlock">
+        <div id="scoreVal">0</div>
+        <div class="scoreLabel">SCORE</div>
+      </div>
+      <div id="comboBadge" class="hidden">COMBO ×2</div>
+      <div class="hudButtons">
+        <button id="hintBtn" type="button" title="Hint — show the area (H)">
+          <svg viewBox="0 0 40 40" class="hintRingSvg" aria-hidden="true">
+            <circle cx="20" cy="20" r="16" class="ringTrack"></circle>
+            <circle cx="20" cy="20" r="16" id="hintRing" class="ringFill"></circle>
+          </svg>
+          <span class="hintBtnText">?</span>
+          <span id="hintCount">×3</span>
+        </button>
+        <button id="dailyBtn" type="button" title="Daily seed — a new set of differences every day">Daily</button>
+        <button id="soundBtn" type="button" title="Sound on/off">♪</button>
+        <button id="pauseBtn" type="button" title="Pause (P)">❚❚</button>
+        <button id="restartBtn" type="button" title="Restart level (R)">↺</button>
+      </div>
+      <div id="timerBarWrap"><div id="timerBar"></div><span id="timeText">2:30</span></div>
+    </header>
+
+    <main id="stage">
+      <section class="panel">
+        <canvas id="canvasLeft" width="1200" height="1200" aria-label="Left scene"></canvas>
+        <div class="panelTag">SCENE A</div>
+      </section>
+      <section class="panel">
+        <canvas id="canvasRight" width="1200" height="1200" aria-label="Right scene"></canvas>
+        <div class="panelTag">SCENE B</div>
+      </section>
+
+      <div id="completeCard" class="overlayCard hidden" role="dialog" aria-label="Level complete">
+        <h2 id="completeTitle">Market Mapped!</h2>
+        <div id="starRow" class="starRow"><span class="starBig">★</span><span class="starBig">★</span><span class="starBig">★</span></div>
+        <div class="cardStats">
+          <div><span>Time left</span><strong id="statTime">0:00</strong></div>
+          <div><span>Accuracy</span><strong id="statAccuracy">100%</strong></div>
+          <div><span>Mistakes</span><strong id="statMistakes">0</strong></div>
+          <div><span>Score</span><strong id="statScore">0</strong></div>
+        </div>
+        <div class="cardButtons">
+          <button id="nextLevelBtn" type="button" class="primaryBtn">Next Level →</button>
+          <button id="replayLevelBtn" type="button">Replay</button>
+        </div>
+      </div>
+
+      <div id="timeoutCard" class="overlayCard hidden" role="dialog" aria-label="Time up">
+        <h2>Time's Up!</h2>
+        <p class="cardText" id="timeoutText">The lanterns dim… take another look.</p>
+        <div class="cardButtons">
+          <button id="retryLevelBtn" type="button" class="primaryBtn">Retry Level</button>
+        </div>
+      </div>
+
+      <div id="pauseCard" class="overlayCard hidden" role="dialog" aria-label="Paused">
+        <h2>Paused</h2>
+        <p class="cardText">The twin scenes wait. Press P to resume.</p>
+        <div class="cardButtons">
+          <button id="resumeBtn" type="button" class="primaryBtn">Resume</button>
+          <button id="pauseRestartBtn" type="button">Restart</button>
+        </div>
+      </div>
+    </main>
+
+    <footer id="hudBottom">
+      <div id="progressDots" aria-label="Differences found"></div>
+      <div id="levelBadges" aria-label="Levels"></div>
+      <div id="controlsHint">Click a scene · Arrows + Enter · H hint · P pause · R restart · 1–6 jump</div>
+    </footer>
+  </div>
+</div>
+
+<script src="js/scene-painters.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/differences.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game-state.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
